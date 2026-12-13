@@ -1,10 +1,23 @@
-# HastaVision
+<div align="center">
 
-**Bharatanatyam hand gesture recognition and practice**
+# 🪷 HastaVision
+### Bharatanatyam Mudra Recognition & Interactive Practice
 
-[Launch HastaVision](https://hastavision.onrender.com/) · [Recognize a gesture](https://hastavision.onrender.com/recognize.html) · [Browse the library](https://hastavision.onrender.com/library.html) · [API documentation](https://hastavision.onrender.com/docs)
+[![Live Demo](https://img.shields.io/badge/Demo-Live%20Application-orange?style=for-the-badge&logo=render&logoColor=white)](https://hastavision.onrender.com)
+[![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![TensorFlow](https://img.shields.io/badge/TensorFlow-FF6F00?style=for-the-badge&logo=tensorflow&logoColor=white)](https://www.tensorflow.org/)
+[![MediaPipe](https://img.shields.io/badge/MediaPipe-0078D4?style=for-the-badge&logo=google&logoColor=white)](https://developers.google.com/mediapipe)
+[![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
+[![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)](https://www.docker.com/)
 
-HastaVision helps students connect the shape of a hand with its meaning in Bharatanatyam. Explore **28 single-hand gestures** (*Asamyuta Hastas*), then use a webcam or photo to compare your pose with **27 gestures** recognised by a fine-tuned EfficientNetB0 classifier.
+<br/>
+
+**HastaVision** helps you learn the 28 single-hand gestures (*Asamyuta Hastas*) of Bharatanatyam. Explore their meanings, test yourself with a quiz, or practise with a webcam or photo. MediaPipe locates your hand in the browser, and a fine-tuned EfficientNetB0 model recognises 27 gestures. The library illustrates Samdamsha as a movement.
+
+[Explore Live App ↗](https://hastavision.onrender.com/) • [Mudra Library](https://hastavision.onrender.com/library.html) • [API Docs](https://hastavision.onrender.com/docs) • [Report Issue](https://github.com/damarlakarthik/HastaVision/issues)
+
+</div>
 
 <p align="center">
   <img src="docs/desktop.png" width="73%" alt="Desktop homepage with Nataraja beside the camera and upload controls">
@@ -165,3 +178,7 @@ Developed as a CSE4006 Deep Learning project at VIT-AP University. [Repository](
 - **Gesture references** — [The Mirror of Gesture](https://www.wisdomlib.org/hinduism/book/the-mirror-of-gesture/d/doc143269.html) and the [photograph index](https://en.wikipedia.org/wiki/List_of_mudras_(dance)). Names and usage vary across teaching traditions.
 - **Dataset resources** — [Balanced dataset on Kaggle](https://www.kaggle.com/datasets/krithi9977/bharatanatyam-mudra-dataset-balanced) and [Jisha Raj R’s original collection](https://github.com/jisharajr/Bharatanatyam-Mudra-Dataset).
 - **Library photographs** — Aruna’s photographs were resized and converted to WebP under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Arpitha05’s photographs were also cropped and brightened under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Each derivative retains its original licence. Individual source links appear in the [gesture database](static/data/mudras.json) and library entries.
+
+## License
+
+HastaVision’s original code and documentation are available under the [MIT License](LICENSE). Third-party code, datasets and photographs retain their respective licences. See [Credits and references](#credits-and-references) for photo attribution and reuse terms.
