@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🪷 HastaVision
+# 🤚🏻️HastaVision
 ### Bharatanatyam Mudra Recognition & Interactive Practice
 
 [![Live Demo](https://img.shields.io/badge/Demo-Live%20Application-orange?style=for-the-badge&logo=render&logoColor=white)](https://hastavision.onrender.com)
