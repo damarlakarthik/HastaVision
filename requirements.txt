@@ -1,0 +1,7 @@
+tensorflow-cpu==2.20.0
+keras==3.13.2
+fastapi==0.141.1
+uvicorn==0.52.1
+python-multipart==0.0.32
+pillow==13.0.0
+numpy==2.3.5

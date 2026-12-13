@@ -1,0 +1,487 @@
+[
+  {
+    "name": "Pataka",
+    "meaning": "Flag",
+    "usage": "Clouds, a forest, a river, a blessing",
+    "formation": "Hold four fingers together and fold the thumb slightly.",
+    "significance": "A broad palm can establish the setting of a scene.",
+    "id": 1,
+    "modelIndex": 18,
+    "photos": [
+      {
+        "src": "photos/1.webp",
+        "source": "https://commons.wikimedia.org/wiki/File:Hasthamudra1.JPG",
+        "author": "Aruna",
+        "license": "3.0"
+      }
+    ]
+  },
+  {
+    "name": "Tripataka",
+    "meaning": "Three parts of a flag",
+    "usage": "A tree, a crown, fire",
+    "formation": "Bend the ring finger from Pataka.",
+    "significance": "The raised tips can outline a crown.",
+    "id": 2,
+    "modelIndex": 25,
+    "photos": [
+      {
+        "src": "photos/2.webp",
+        "source": "https://commons.wikimedia.org/wiki/File:Hasthamudra3.JPG",
+        "author": "Aruna",
+        "license": "3.0"
+      }
+    ]
+  },
+  {
+    "name": "Ardhapataka",
+    "meaning": "Half flag",
+    "usage": "A leaf, a knife, a banner, a riverbank",
+    "formation": "Fold the little finger as well as the ring finger.",
+    "significance": "The straight edge can trace a riverbank.",
+    "id": 3,
+    "modelIndex": 3,
+    "photos": [
+      {
+        "src": "photos/3.webp",
+        "source": "https://commons.wikimedia.org/wiki/File:Ardhapataka-Hasta.jpg",
+        "author": "Arpitha05",
+        "license": "4.0"
+      }
+    ]
+  },
+  {
+    "name": "Kartarimukha",
+    "meaning": "Scissors face",
+    "usage": "Separation, lightning, opposition",
+    "formation": "Spread the index and middle fingers into a V and fold the remaining fingers.",
+    "significance": "The diverging tips suggest separation.",
+    "id": 4,
+    "modelIndex": 11,
+    "photos": [
+      {
+        "src": "photos/4.webp",
+        "source": "https://commons.wikimedia.org/wiki/File:Hasthamudra9.JPG",
+        "author": "Aruna",
+        "license": "3.0"
+      }
+    ]
+  },
+  {
+    "name": "Mayura",
+    "meaning": "Peacock",
+    "usage": "A peacock, a creeper, braiding hair",
+    "formation": "Join the ring fingertip to the thumb and fan the other fingers.",
+    "significance": "The small point can suggest a peacock’s beak.",
+    "id": 5,
+    "modelIndex": 13,
+    "photos": [
+      {
+        "src": "photos/5.webp",
+        "source": "https://commons.wikimedia.org/wiki/File:Mayura-Hasta.jpg",
+        "author": "Arpitha05",
+        "license": "4.0"
+      }
+    ]
+  },
+  {
+    "name": "Ardhachandra",
+    "meaning": "Half moon",
+    "usage": "Half moon, a plate, the waist, a spear",
+    "formation": "Stretch the thumb away from four joined fingers.",
+    "significance": "The open angle frames a lunar curve.",
+    "id": 6,
+    "modelIndex": 2,
+    "photos": [
+      {
+        "src": "photos/6.webp",
+        "source": "https://commons.wikimedia.org/wiki/File:Ardhachandra-Hasta.jpg",
+        "author": "Arpitha05",
+        "license": "4.0"
+      }
+    ]
+  },
+  {
+    "name": "Arala",
+    "meaning": "Bent",
+    "usage": "Drinking nectar or poison, a strong wind",
+    "formation": "Curve the index finger from Pataka.",
+    "significance": "Bringing it to the lips suggests sipping.",
+    "id": 7,
+    "modelIndex": 1,
+    "photos": [
+      {
+        "src": "photos/7.webp",
+        "source": "https://commons.wikimedia.org/wiki/File:Arala-Hasta.jpg",
+        "author": "Arpitha05",
+        "license": "4.0"
+      }
+    ]
+  },
+  {
+    "name": "Shukatunda",
+    "meaning": "Parrot's beak",
+    "usage": "Shooting an arrow, throwing a spear",
+    "formation": "Bend the ring and index fingers, leaving the other two upright.",
+    "significance": "The alternating bends evoke a hooked beak.",
+    "id": 8,
+    "modelIndex": 21,
+    "photos": [
+      {
+        "src": "photos/8.webp",
+        "source": "https://commons.wikimedia.org/wiki/File:Shukatunda-Hasta.jpg",
+        "author": "Arpitha05",
+        "license": "4.0"
+      }
+    ]
+  },
+  {
+    "name": "Mushti",
+    "meaning": "Fist",
+    "usage": "Steadiness, holding, wrestling",
+    "formation": "Fold four fingers into the palm and place the thumb over them.",
+    "significance": "A closed hand conveys firmness.",
+    "id": 9,
+    "modelIndex": 16,
+    "photos": [
+      {
+        "src": "photos/9.webp",
+        "source": "https://commons.wikimedia.org/wiki/File:Mushti-Hasta.jpg",
+        "author": "Arpitha05",
+        "license": "4.0"
+      }
+    ]
+  },
+  {
+    "name": "Shikhara",
+    "meaning": "Peak",
+    "usage": "A bow, a pillar, Shiva, a question",
+    "formation": "Raise the thumb from a fist.",
+    "significance": "The upright thumb gives a pillar its height.",
+    "id": 10,
+    "modelIndex": 20,
+    "photos": [
+      {
+        "src": "photos/10.webp",
+        "source": "https://commons.wikimedia.org/wiki/File:Hasthamudra2.JPG",
+        "author": "Aruna",
+        "license": "3.0"
+      }
+    ]
+  },
+  {
+    "name": "Kapitha",
+    "meaning": "Wood apple",
+    "usage": "Lakshmi or Saraswati, holding cymbals, milking",
+    "alias": "Kapittha",
+    "formation": "Curve the index finger over the raised thumb of Shikhara.",
+    "significance": "This grip can suggest holding ritual objects.",
+    "id": 11,
+    "modelIndex": 10,
+    "photos": [
+      {
+        "src": "photos/11.webp",
+        "source": "https://commons.wikimedia.org/wiki/File:Kapitta-Hasta.jpg",
+        "author": "Arpitha05",
+        "license": "4.0"
+      }
+    ]
+  },
+  {
+    "name": "Katakamukha",
+    "meaning": "Opening of a bracelet",
+    "usage": "Picking flowers, a garland, pulling a bowstring",
+    "formation": "Bring the index and middle fingertips to the thumb.",
+    "significance": "A delicate pinch suggests gathering flowers.",
+    "id": 12,
+    "modelIndex": 12,
+    "photos": [
+      {
+        "src": "photos/12.webp",
+        "source": "https://commons.wikimedia.org/wiki/File:Hasthamudra4.JPG",
+        "author": "Aruna",
+        "license": "3.0"
+      }
+    ]
+  },
+  {
+    "name": "Suchi",
+    "meaning": "Needle",
+    "usage": "The number one, the universe, 'you', the sun",
+    "formation": "Extend the index finger and fold the rest.",
+    "significance": "A single point directs the viewer’s gaze.",
+    "id": 13,
+    "modelIndex": 23,
+    "photos": [
+      {
+        "src": "photos/13.webp",
+        "source": "https://commons.wikimedia.org/wiki/File:Hasthamudra16.JPG",
+        "author": "Aruna",
+        "license": "3.0"
+      }
+    ]
+  },
+  {
+    "name": "Chandrakala",
+    "meaning": "Digit of the moon",
+    "usage": "The crescent moon on Shiva's head",
+    "formation": "Extend the thumb from Suchi.",
+    "significance": "The two tips outline the crescent worn by Shiva.",
+    "id": 14,
+    "modelIndex": 5,
+    "photos": [
+      {
+        "src": "photos/14.webp",
+        "source": "https://commons.wikimedia.org/wiki/File:Hasthamudra5.JPG",
+        "author": "Aruna",
+        "license": "3.0"
+      }
+    ]
+  },
+  {
+    "name": "Padmakosha",
+    "meaning": "Lotus bud",
+    "usage": "A round fruit, a flower, a bell",
+    "formation": "Cup the palm with fingers gently curved and separated.",
+    "significance": "The hollow gives a fruit or bud volume.",
+    "id": 15,
+    "modelIndex": 17,
+    "photos": [
+      {
+        "src": "photos/15.webp",
+        "source": "https://commons.wikimedia.org/wiki/File:Hasthamudra17.JPG",
+        "author": "Aruna",
+        "license": "3.0"
+      }
+    ]
+  },
+  {
+    "name": "Sarpashirsha",
+    "meaning": "Snake's head",
+    "usage": "A snake, sprinkling water, sandalwood paste",
+    "formation": "Keep the fingers together and hollow the palm slightly.",
+    "significance": "The curved palm evokes a cobra’s hood.",
+    "id": 16,
+    "modelIndex": 19,
+    "photos": [
+      {
+        "src": "photos/16.webp",
+        "source": "https://commons.wikimedia.org/wiki/File:Hasthamudra12.JPG",
+        "author": "Aruna",
+        "license": "3.0"
+      }
+    ]
+  },
+  {
+    "name": "Mrigashirsha",
+    "meaning": "Deer's head",
+    "usage": "A deer, a woman, summoning",
+    "formation": "Extend the thumb and little finger while bending the three central fingers forward.",
+    "significance": "The outer points suggest a deer’s ears.",
+    "id": 17,
+    "modelIndex": 14,
+    "photos": [
+      {
+        "src": "photos/17.webp",
+        "source": "https://commons.wikimedia.org/wiki/File:Mrugashirsha-Hasta.jpg",
+        "author": "Arpitha05",
+        "license": "4.0"
+      }
+    ]
+  },
+  {
+    "name": "Simhamukha",
+    "meaning": "Lion face",
+    "usage": "A lion, coral, a pearl",
+    "formation": "Touch the middle and ring fingertips to the thumb, extending the outer pair.",
+    "significance": "The projecting fingers frame an animal’s face.",
+    "id": 18,
+    "modelIndex": 22,
+    "photos": [
+      {
+        "src": "photos/18.webp",
+        "source": "https://commons.wikimedia.org/wiki/File:Hasthamudra6.JPG",
+        "author": "Aruna",
+        "license": "3.0"
+      }
+    ]
+  },
+  {
+    "name": "Kangula",
+    "meaning": "Small fruit gesture",
+    "usage": "Berries, bells, water lilies",
+    "formation": "Bend the ring finger inward from Padmakosha.",
+    "significance": "The small cup suggests a berry.",
+    "id": 19,
+    "modelIndex": 9,
+    "photos": [
+      {
+        "src": "photos/19.webp",
+        "source": "https://commons.wikimedia.org/wiki/File:Langula-Hasta.jpg",
+        "author": "Arpitha05",
+        "license": "4.0"
+      }
+    ]
+  },
+  {
+    "name": "Alapadma",
+    "meaning": "Fully bloomed lotus",
+    "usage": "Lotus, full moon, beauty, a circle, a village",
+    "formation": "Spread and curve all five fingers outward like petals.",
+    "significance": "The expanding outline suggests a flower in full bloom.",
+    "id": 20,
+    "modelIndex": 0,
+    "photos": [
+      {
+        "src": "photos/20.webp",
+        "source": "https://commons.wikimedia.org/wiki/File:Hasthamudra19.JPG",
+        "author": "Aruna",
+        "license": "3.0"
+      }
+    ]
+  },
+  {
+    "name": "Chatura",
+    "meaning": "Clever",
+    "usage": "Musk, gold, a small amount, slight touch",
+    "formation": "Place the thumb at the base of the ring finger and extend the little finger away.",
+    "significance": "Small movements convey a subtle amount.",
+    "id": 21,
+    "modelIndex": 6,
+    "photos": [
+      {
+        "src": "photos/21.webp",
+        "source": "https://commons.wikimedia.org/wiki/File:Hasthamudra10.JPG",
+        "author": "Aruna",
+        "license": "3.0"
+      }
+    ]
+  },
+  {
+    "name": "Bhramara",
+    "meaning": "Bee",
+    "usage": "A bee, a cuckoo, a parrot",
+    "formation": "Join middle finger and thumb, bend the index finger and extend the last two.",
+    "significance": "Light movements can imitate a hovering bee.",
+    "id": 22,
+    "modelIndex": 4,
+    "photos": [
+      {
+        "src": "photos/22.webp",
+        "source": "https://commons.wikimedia.org/wiki/File:Bhramara-Hasta.jpg",
+        "author": "Arpitha05",
+        "license": "4.0"
+      }
+    ]
+  },
+  {
+    "name": "Hamsasya",
+    "meaning": "Swan's beak",
+    "usage": "Tying a thread, painting, auspiciousness",
+    "formation": "Touch index and thumb tips and spread the remaining fingers.",
+    "significance": "The fine point helps mime detailed work.",
+    "id": 23,
+    "modelIndex": 8,
+    "photos": [
+      {
+        "src": "photos/23.webp",
+        "source": "https://commons.wikimedia.org/wiki/File:Hasthamudra11.JPG",
+        "author": "Aruna",
+        "license": "3.0"
+      }
+    ]
+  },
+  {
+    "name": "Hamsapakshika",
+    "meaning": "Swan's wing",
+    "usage": "Drawing a line, the number six, nail marks",
+    "alias": "Hamsapaksha",
+    "formation": "Extend the little finger away from a cupped Sarpashirsha hand.",
+    "significance": "A sweeping motion suggests a wing.",
+    "id": 24,
+    "modelIndex": 7,
+    "photos": [
+      {
+        "src": "photos/24.webp",
+        "source": "https://commons.wikimedia.org/wiki/File:Hasthamudra15.JPG",
+        "author": "Aruna",
+        "license": "3.0"
+      }
+    ]
+  },
+  {
+    "name": "Samdamsha",
+    "meaning": "Grasping",
+    "usage": "Generosity, ritual offerings, an insect",
+    "alias": "Sandamsha",
+    "formation": "Start in Padmakosha. Repeatedly gather the fingertips and reopen them.",
+    "significance": "Repetition distinguishes this gesture from a still bud.",
+    "id": 25,
+    "modelIndex": null,
+    "photos": [
+      {
+        "src": "photos/15.webp",
+        "source": "https://commons.wikimedia.org/wiki/File:Hasthamudra17.JPG",
+        "author": "Aruna",
+        "license": "3.0"
+      },
+      {
+        "src": "photos/26.webp",
+        "source": "https://commons.wikimedia.org/wiki/File:Mukhula-Hasta.jpg",
+        "author": "Arpitha05",
+        "license": "4.0"
+      }
+    ]
+  },
+  {
+    "name": "Mukula",
+    "meaning": "Bud",
+    "usage": "A lotus bud, eating, the god of love's arrow",
+    "formation": "Gather all five fingertips into a point.",
+    "significance": "The compact shape suggests an unopened flower.",
+    "id": 26,
+    "modelIndex": 15,
+    "photos": [
+      {
+        "src": "photos/26.webp",
+        "source": "https://commons.wikimedia.org/wiki/File:Mukhula-Hasta.jpg",
+        "author": "Arpitha05",
+        "license": "4.0"
+      }
+    ]
+  },
+  {
+    "name": "Tamrachuda",
+    "meaning": "Rooster",
+    "usage": "A rooster, a crow, a camel",
+    "formation": "Bend the index finger away from the gathered tips of Mukula.",
+    "significance": "The raised hook outlines a bird’s crest.",
+    "id": 27,
+    "modelIndex": 24,
+    "photos": [
+      {
+        "src": "photos/27.webp",
+        "source": "https://commons.wikimedia.org/wiki/File:Hasthamudra7.JPG",
+        "author": "Aruna",
+        "license": "3.0"
+      }
+    ]
+  },
+  {
+    "name": "Trishula",
+    "meaning": "Trident",
+    "usage": "Shiva's trident, the number three",
+    "formation": "Fold the thumb and little finger and extend the three central fingers.",
+    "significance": "Three upright points evoke Shiva’s trident.",
+    "id": 28,
+    "modelIndex": 26,
+    "photos": [
+      {
+        "src": "photos/28.webp",
+        "source": "https://commons.wikimedia.org/wiki/File:Hasthamudra18.JPG",
+        "author": "Aruna",
+        "license": "3.0"
+      }
+    ]
+  }
+]

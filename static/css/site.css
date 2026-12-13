@@ -1,0 +1,48 @@
+*{box-sizing:border-box}
+body:not([data-page=index]){margin:0;background:radial-gradient(ellipse at top left,#381711,transparent 65%),#130707;color:#fff1d8;font:16px/1.55 Arial,sans-serif;min-height:100vh}
+.top{position:relative;inset:auto;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:16px 6%;background:#110605e8;border-bottom:1px solid #edbb742b;font:15px Arial}
+[data-page=index] .top{position:absolute;top:0;left:0;right:0;background:linear-gradient(#100505de,transparent);border:0}
+.top img{display:block}
+.top a{color:#ffefd6;text-decoration:none;text-shadow:0 1px 4px black}
+#links{display:flex;gap:28px;background:#140806cc;padding:13px 22px;border-radius:30px}
+#links a:hover,#links a[aria-current]{color:#ffc572;text-decoration:underline;text-underline-offset:6px}
+.top button{display:none}
+.book{width:min(1100px,90%);margin:50px auto}
+.book h1,.book h2,#lesson h2{font:normal clamp(38px,6vw,72px)/1.1 Georgia;margin:10px 0 30px}
+.book h2,#lesson h2{font-size:32px;margin:14px 0}
+.book p,#lesson p{color:#e0cbbc;max-width:74ch}
+.book small,#lesson small{display:block;text-transform:uppercase;letter-spacing:.15em;font:12px/1.6 Arial;color:#efba76}
+.book a,#lesson a{color:#ffcc80}
+.book button,.top button,#lesson button,.book input,#lesson select,.book .cta{font:inherit;border:1px solid #815532;border-radius:10px;padding:11px 17px;color:#ffeacc;background:#321712;cursor:pointer;text-decoration:none;display:inline-block}
+.top button{display:none}
+.book input{width:min(100%,460px);cursor:text}
+#cards,.metrics,.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:18px;margin:26px 0}
+#cards button,.metrics div{padding:0 0 15px;overflow:hidden;text-align:left;font:25px Georgia}
+#cards img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;margin-bottom:14px}
+#cards span,#cards small{padding:0 15px}
+.book button:hover:not(:disabled),.book .cta,.book .correct{background:#ffcb80;color:#230905}
+.book .wrong{background:#882e28}
+.book button:disabled{cursor:default}
+.metrics div,#lesson,#round,dialog{background:#240e0c;color:#fff1d8;border:1px solid #805133;border-radius:18px;padding:24px;margin-bottom:22px}
+.metrics div{font-size:38px}
+dialog,#round{width:min(94%,620px);margin:auto}
+dialog::backdrop{background:#080201d9}
+dialog button{float:right}
+.shots{display:flex;gap:8px;justify-content:center;align-items:center}
+.shots img,#round img,#lesson img{width:100%;min-width:0;max-height:32vh;object-fit:contain;border-radius:10px}
+.credit{font-size:12px;margin:8px 0}
+#lesson{display:grid;grid-template-columns: minmax(160px,28%) 1fr;gap:24px}
+#lesson select{max-width:100%}
+#feedback{display:block;color:#fed088;margin:10px 0}
+@media(max-width:780px){
+.top button{display:block}
+#links{display:none;position:absolute;top:94%;right:5%;flex-direction:column;gap:0;background:#200b08;border-radius:14px;text-align:left}
+#links a{padding:12px}
+.top button[aria-expanded=true]+#links{display:flex}
+#lesson{grid-template-columns:100%;gap:12px}
+#lesson img{max-height:20vh}
+.book{margin:28px auto}
+#round{width:100%;padding:15px}
+.choices{grid-template-columns:1fr 1fr;gap:8px}
+.choices button{font-size:14px;padding:12px 2px}
+}

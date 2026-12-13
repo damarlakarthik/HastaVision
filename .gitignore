@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+*.log
+*.zip
+.DS_Store
+.ipynb_checkpoints/
+.pytest_cache/
+datasets/
+checkpoints/
+model/*
+!model/best_mudra_efficientnetb0_finetuned.keras

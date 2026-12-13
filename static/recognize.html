@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HastaVision · Bharatanatyam Hasta Classifier</title>
+<link rel="icon" href="hv.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/recognize.css">
+<link rel="stylesheet" href="css/site.css"><script type="module" src="js/site.js"></script></head>
+<body data-page="recognize"><nav class="top"><a href="index.html"><img src="hv.svg" width="40" height="40" alt="HastaVision"></a><button aria-expanded="false" aria-controls="links">Menu ☰</button><div id="links"><a href="index.html" >Home</a><a href="recognize.html" aria-current="page">Recognize</a><a href="library.html" >Mudra Library</a><a href="practice.html" >Practice</a><a href="quiz.html" >Quiz</a><a href="about.html" >About</a></div></nav>
+<div class="wrap">
+  <header>
+
+    <div>
+      <h1>Recognize</h1>
+      <div class="sub">Bharatanatyam Asamyuta Hasta classifier · EfficientNetB0</div>
+    </div>
+    <div class="pill" id="trackStatus"><i></i><span>Hand tracking: loading…</span></div>
+  </header>
+
+  <main class="grid">
+    <section class="panel" aria-label="Input">
+      <div class="tabs" role="tablist">
+        <button class="tab" role="tab" id="tab-live" aria-selected="true" data-tab="live">Live camera</button>
+        <button class="tab" role="tab" id="tab-upload" aria-selected="false" data-tab="upload">Upload image</button>
+      </div>
+
+      <div id="pane-live">
+        <div class="stage" id="stage">
+          <video id="video" playsinline muted></video>
+          <canvas id="overlay"></canvas>
+          <div class="placeholder" id="camPlaceholder">
+            <div><b>Camera is off</b>Press Start camera and hold one hand in view.</div>
+          </div>
+        </div>
+        <div class="controls">
+          <button class="btn" id="camBtn">Start camera</button>
+          <label class="switch"><input type="checkbox" id="autoCrop" checked> Auto-crop to hand</label>
+        </div>
+        <p class="hint" id="camHint">Tip: plain background, good light, hand centred, fingers fully visible. Hold the pose for a second.</p>
+      </div>
+
+      <div id="pane-upload" hidden>
+        <div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose or drop an image">
+          <b>Drop an image here</b>
+          or click to choose a photo (JPG, PNG, WebP)
+        </div>
+        <input type="file" id="file" accept="image/*" hidden>
+        <div class="up-stage" id="upStage" hidden>
+          <img id="upImg" alt="Uploaded hand image">
+          <canvas id="upOverlay"></canvas>
+        </div>
+        <div class="controls">
+          <label class="switch"><input type="checkbox" id="autoCrop2" checked> Auto-crop to hand</label>
+        </div>
+      </div>
+
+      <div class="notice" id="notice" hidden role="alert"></div>
+    </section>
+
+    <section class="panel result" aria-label="Prediction" aria-live="polite">
+      <div class="idle" id="idle">
+        <div>
+          <div class="big" id="idleTitle">Awaiting a mudra</div>
+          <div id="idleMsg">Start the camera or upload a photo to see the prediction.</div>
+        </div>
+      </div>
+
+      <div id="resultBody" hidden>
+        <div class="top">
+          <div class="ring" id="ring"><span id="conf">0%</span></div>
+          <div>
+            <h2 class="name" id="name">—</h2>
+            <div class="meaning" id="meaning"></div>
+            <span class="badge" id="badge"></span>
+          </div>
+        </div>
+        <div class="usage" id="usageBox"><small>Commonly used for</small><span id="usage"></span></div>
+        <h3>Top predictions</h3>
+        <div id="bars"></div>
+        <div class="meta">
+          <canvas id="snap" width="224" height="224" title="Exactly what the model receives"></canvas>
+          <div><b>Model input</b><br><span id="latency"></span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>Images are processed by the model on this server and are not stored. Predictions are statistical guesses, so low-confidence results are worth double-checking.</footer>
+</div>
+
+<script type="module" src="js/recognize.js"></script>
+</body>
+</html>
