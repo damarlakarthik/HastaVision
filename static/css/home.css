@@ -44,3 +44,20 @@ p{max-width:22em;margin:auto;font-size:16px}
 body:before{mask-image:linear-gradient(transparent max(0%,calc(50% - 28.125vw)),#000 max(6%,calc(50% - 24vw)),#000 min(94%,calc(50% + 24vw)),transparent min(100%,calc(50% + 28.125vw)))}
 @media(min-aspect-ratio:16/9){body:before{mask-image:linear-gradient(90deg,transparent,#000 42%)}}
 @media(max-aspect-ratio:1/1){body:before{mask-image:linear-gradient(90deg,transparent,#000 max(4%,calc(50% - 24svh)),#000 min(96%,calc(50% + 24svh)),transparent)}}
+
+@media(prefers-reduced-motion:no-preference){
+  body::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(1.5px circle at 14% 23%,#ffd788,transparent),
+      radial-gradient(2px circle at 61% 70%,#ffc65c,transparent),
+      radial-gradient(1px circle at 85% 38%,#fff1c0,transparent);
+    background-size:257px 219px,353px 291px,187px 267px;
+    animation:embers 10s ease-in-out infinite alternate;
+  }
+  main{position:relative;z-index:1}
+  .actions{animation:enter .55s .18s ease-out backwards}
+  @keyframes embers{
+    from{opacity:.24}
+    to{opacity:.72;background-position:10px -70px,-8px -42px,6px -90px}
+  }
+}

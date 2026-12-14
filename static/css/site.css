@@ -8,9 +8,9 @@ body:not([data-page=index]){margin:0;background:radial-gradient(ellipse at top l
 #links a,nav.top button{position:relative;border-radius:999px;padding:10px 14px}
 #links a:hover,nav.top button:hover{background-color:#ffc57218;color:#ffe0ad}
 #links a[aria-current]{color:#ffcd87}
-#links a[aria-current]::before{
-  content:"";position:absolute;inset:0;border-radius:inherit;
-  background:#ffbb621c;box-shadow:inset 0 0 0 1px #ffc57252;
+.nav-marker{
+  pointer-events:none;position:absolute;inset:0;border-radius:inherit;
+  background:#ffbb6228;box-shadow:inset 0 0 0 1px #ffc57252;
 }
 #links a:focus-visible,nav.top button:focus-visible{outline:2px solid #ffcd87;outline-offset:2px}
 #links a:active,nav.top button:active{background-color:#ffc57233}
@@ -18,7 +18,7 @@ body:not([data-page=index]){margin:0;background:radial-gradient(ellipse at top l
   #links a,nav.top button{transition:background-color 160ms,color 160ms,transform 120ms}
   #links a:active,nav.top button:active{transform:scale(.94)}
   @media(min-width:781px){
-    #links a[aria-current]::before{view-transition-name:current-page}
+    .nav-marker{view-transition-name:current-page}
     ::view-transition-group(current-page){animation-duration:280ms;animation-timing-function:ease-in-out}
   }
 }
@@ -42,7 +42,7 @@ body:not([data-page=index]){margin:0;background:radial-gradient(ellipse at top l
 .metrics div,#lesson,#round,dialog{background:#240e0c;color:#fff1d8;border:1px solid #805133;border-radius:18px;padding:24px;margin-bottom:22px}
 .metrics div{font-size:38px}
 dialog,#round{width:min(94%,620px);margin:auto}
-dialog::backdrop{background:#080201d9}
+dialog::backdrop{background:#080201b8;backdrop-filter:blur(6px)}
 dialog button{float:right}
 .shots{display:flex;gap:8px;justify-content:center;align-items:center}
 .shots img,#round img,#lesson img{width:100%;min-width:0;max-height:32vh;object-fit:contain;border-radius:10px}
@@ -52,9 +52,12 @@ dialog button{float:right}
 #feedback{display:block;color:#fed088;margin:10px 0}
 @media(max-width:780px){
 .top button{display:block}
-#links{display:none;position:absolute;top:94%;right:5%;flex-direction:column;gap:0;background:#200b08;border-radius:14px;text-align:left}
+#links{visibility:hidden;opacity:0;position:absolute;top:94%;right:5%;flex-direction:column;gap:0;background:#200b08;border-radius:18px;text-align:left;width:min(270px,90vw);max-height:calc(100dvh - 90px);overflow:auto;box-shadow:0 18px 40px #0007}
 #links a{padding:12px}
-.top button[aria-expanded=true]+#links{display:flex}
+.top button[aria-expanded=true]+#links{visibility:visible;opacity:1;transform:none}
+@media(prefers-reduced-motion:no-preference){
+  #links{transform:translateY(-10px) scale(.96);transform-origin:top right;transition:opacity 180ms,transform 220ms,visibility 220ms}
+}
 #lesson{grid-template-columns:100%;gap:12px}
 #lesson img{max-height:20vh}
 .book{margin:28px auto}
@@ -86,7 +89,7 @@ dialog button{float:right}
   /* Keep the dialog in the top layer until its exit transition finishes. */
   dialog {
     opacity: 0;
-    transform: translateY(12px) scale(.96);
+    transform: var(--card-position,translateY(12px) scale(.96));
     transition: opacity 180ms, transform 220ms ease-out,
       display 220ms allow-discrete, overlay 220ms allow-discrete;
   }
@@ -97,8 +100,56 @@ dialog button{float:right}
   }
   dialog[open]::backdrop { opacity: 1; }
   @starting-style {
-    dialog[open] { opacity: 0; transform: translateY(12px) scale(.96); }
+    dialog[open] { opacity: 0; transform: var(--card-position,translateY(12px) scale(.96)); }
     dialog[open]::backdrop { opacity: 0; }
   }
 }
 #cards button:hover small { color: inherit; }
+
+@property --p {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+.progress-line{display:flex;align-items:center;gap:14px;margin:16px 0}
+.meter{
+  display:grid;place-items:center;flex:none;width:62px;aspect-ratio:1;
+  border-radius:50%;color:#ffcf85;font:bold 15px Arial;
+  background:radial-gradient(closest-side,#240e0c 84%,transparent 86%),
+    conic-gradient(currentColor calc(var(--p)*1%),#ffffff18 0);
+}
+.matched .meter,.matched #feedback{color:#91e2b4}
+.matched .meter{font-size:26px}
+#round:has(.summary){text-align:center}
+.summary .meter{width:116px;font-size:25px;margin:22px auto}
+#round button,#lesson button{border-radius:24px}
+:is(#cards,#lesson,#round)[aria-busy=true]{
+  display:block;position:relative;min-height:220px;border-radius:18px;
+  background:linear-gradient(100deg,#2b1210 30%,#43221a 50%,#2b1210 70%) 100% 0/250% 100%;
+}
+[aria-busy=true]::after{
+  content:"";position:absolute;inset:0;margin:auto;width:32px;height:32px;
+  border:3px solid #ffcd8733;border-top-color:#ffcd87;border-radius:50%;
+}
+@media(prefers-reduced-motion:no-preference){
+  .meter{transition:--p 260ms ease-out}
+  @starting-style{.summary .meter{--p:0 !important}}
+  .matched .meter,.choices .correct,.choices .wrong{animation:answer 340ms ease-out}
+  .choices button{transition:background-color 180ms,color 180ms}
+  #round>*,#result>*,#lesson>div{animation:reveal 260ms ease-out}
+  @keyframes reveal{from{opacity:0;transform:translateY(8px)}}
+  @keyframes answer{50%{transform:scale(1.045)}}
+  :is(#cards,#lesson,#round)[aria-busy=true]{animation:shimmer 1.6s linear infinite}
+  [aria-busy=true]::after{animation:turn .9s linear infinite}
+  @keyframes turn{to{transform:rotate(1turn)}}
+  @keyframes shimmer{to{background-position:0 0}}
+}
+:is(#cards,#lesson,#round)[aria-busy=true]::before{
+  content:"";display:block;margin:24px;height:160px;
+  background:linear-gradient(#ffdeb317 0 0) left top/38% 100%,
+    linear-gradient(#ffdeb31f 0 0) right 12%/41% 14%,
+    linear-gradient(#ffdeb312 0 0) right 40%/41% 8%,
+    linear-gradient(#ffdeb312 0 0) right 58%/41% 8%,
+    linear-gradient(#ffdeb312 0 0) right 76%/41% 8%;
+  background-repeat:no-repeat;border-radius:12px;
+}

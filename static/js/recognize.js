@@ -95,15 +95,18 @@ function render(probs, latency, live) {
   else { cls += " low"; text = "Low confidence · best guess"; }
   el.badge.className = cls; el.badge.textContent = text;
 
-  el.bars.innerHTML = "";
+  // Keep each rank mounted so its bar can interpolate between predictions.
   order.forEach(([p, i], k) => {
-    const row = document.createElement("div"); row.className = "bar" + (k ? " rest" : "");
-    const name = document.createElement("span"); name.textContent = classes[i] ? classes[i].name : "Class " + i;
-    const track = document.createElement("div"); track.className = "track";
-    const fill = document.createElement("div"); fill.className = "fill"; fill.style.width = (p * 100).toFixed(1) + "%";
-    track.appendChild(fill);
-    const num = document.createElement("span"); num.className = "pct"; num.textContent = Math.round(p * 100) + "%";
-    row.append(name, track, num); el.bars.appendChild(row);
+    let row = el.bars.children[k];
+    if (!row) {
+      row = document.createElement("div");
+      row.className = k ? "bar rest" : "bar";
+      row.innerHTML = '<span></span><div class="track"><div class="fill"></div></div><span class="pct"></span>';
+      el.bars.append(row);
+    }
+    row.firstElementChild.textContent = classes[i]?.name ?? "Class " + i;
+    row.querySelector(".fill").style.width = (p * 100).toFixed(1) + "%";
+    row.lastElementChild.textContent = Math.round(p * 100) + "%";
   });
   el.latency.textContent = latency != null ? `Server time ${Math.round(latency)} ms` + (live ? " · smoothed over recent frames" : "") : "";
 }
@@ -147,12 +150,14 @@ async function startCamera() {
   el.camBtn.textContent = "Stop camera"; el.camBtn.classList.add("stop");
   ema = null; streak = { label: null, n: 0 }; lastSeen = performance.now(); lastVideoTime = -1;
   running = true;
+  $("#stage").classList.add("scanning");
   showIdle("Looking for your hand…", "Hold one hand in front of the camera.");
   requestAnimationFrame(loop);
 }
 
 function stopCamera() {
   running = false;
+  $("#stage").classList.remove("scanning");
   if (stream) stream.getTracks().forEach((t) => t.stop());
   stream = null; el.video.srcObject = null;
   el.overlay.getContext("2d").clearRect(0, 0, el.overlay.width, el.overlay.height);

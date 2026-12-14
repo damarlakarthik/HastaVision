@@ -110,7 +110,7 @@
   .result { position: sticky; top: 16px; min-height: 420px; }
   .idle { display: grid; place-items: center; text-align: center; min-height: 380px; color: var(--muted); padding: 20px; }
   .idle .big { font-family: "Cormorant Garamond", Georgia, serif; font-size: 28px; color: var(--cream); margin-bottom: 6px; }
-  .top { display: flex; gap: 18px; align-items: center; }
+  .prediction-heading { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; overflow-wrap: anywhere; }
   .ring {
     --p: 0; width: 104px; height: 104px; border-radius: 50%; flex: none; display: grid; place-items: center;
     background: conic-gradient(var(--gold) calc(var(--p) * 1%), rgba(255,255,255,.08) 0);
@@ -135,3 +135,21 @@
   .busy { opacity: .55; transition: opacity .15s; }
 
   footer { margin-top: 26px; color: var(--muted); font-size: 12.5px; text-align: center; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .ring { transition: --p 240ms ease-out; }
+  @starting-style {
+    #ring { --p: 0 !important; }
+    .bar .fill { width: 0 !important; }
+  }
+  .scanning::after {
+    content: ""; position: absolute; inset: 0 0 auto; height: 2px;
+    background: linear-gradient(90deg, transparent, #ffd58dbb, transparent);
+    box-shadow: 0 0 14px #ffc86655; pointer-events: none;
+    animation: scan 2.8s ease-in-out infinite alternate;
+  }
+  @keyframes scan { from { top: 5%; } to { top: 95%; } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bar .fill { transition: none; }
+}

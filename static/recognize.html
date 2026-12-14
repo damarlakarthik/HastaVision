@@ -8,9 +8,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/recognize.css">
-<link rel="stylesheet" href="css/site.css"><script type="module" src="js/site.js"></script></head>
-<body data-page="recognize"><nav class="top"><a href="index.html"><img src="hv.svg" width="40" height="40" alt="HastaVision"></a><button aria-expanded="false" aria-controls="links">Menu ☰</button><div id="links"><a href="index.html" >Home</a><a href="recognize.html" aria-current="page">Recognize</a><a href="library.html" >Mudra Library</a><a href="practice.html" >Practice</a><a href="quiz.html" >Quiz</a><a href="about.html" >About</a></div></nav>
+<link rel="stylesheet" href="css/recognize.css?v=3">
+<link rel="stylesheet" href="css/site.css?v=3"><script type="module" src="js/site.js?v=3"></script></head>
+<body data-page="recognize"><nav class="top"><a href="index.html"><img src="hv.svg" width="40" height="40" alt="HastaVision"></a><button aria-expanded="false" aria-controls="links">Menu ☰</button><div id="links"><a href="index.html" >Home</a><a href="recognize.html" aria-current="page"><i class="nav-marker" aria-hidden="true"></i>Recognize</a><a href="library.html" >Mudra Library</a><a href="practice.html" >Practice</a><a href="quiz.html" >Quiz</a><a href="about.html" >About</a></div></nav>
 <div class="wrap">
   <header>
 
@@ -70,7 +70,7 @@
       </div>
 
       <div id="resultBody" hidden>
-        <div class="top">
+        <div class="prediction-heading">
           <div class="ring" id="ring"><span id="conf">0%</span></div>
           <div>
             <h2 class="name" id="name">—</h2>
@@ -92,6 +92,6 @@
   <footer>Images are processed by the model on this server and are not stored. Predictions are statistical guesses, so low-confidence results are worth double-checking.</footer>
 </div>
 
-<script type="module" src="js/recognize.js"></script>
+<script type="module" src="js/recognize.js?v=3"></script>
 </body>
 </html>
