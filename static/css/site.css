@@ -4,8 +4,24 @@ body:not([data-page=index]){margin:0;background:radial-gradient(ellipse at top l
 [data-page=index] .top{position:absolute;top:0;left:0;right:0;background:linear-gradient(#100505de,transparent);border:0}
 .top img{display:block}
 .top a{color:#ffefd6;text-decoration:none;text-shadow:0 1px 4px black}
-#links{display:flex;gap:28px;background:#140806cc;padding:13px 22px;border-radius:30px}
-#links a:hover,#links a[aria-current]{color:#ffc572;text-decoration:underline;text-underline-offset:6px}
+#links{display:flex;gap:3px;background:#140806cc;padding:5px;border:1px solid #edbb742b;border-radius:30px}
+#links a,nav.top button{position:relative;border-radius:999px;padding:10px 14px}
+#links a:hover,nav.top button:hover{background-color:#ffc57218;color:#ffe0ad}
+#links a[aria-current]{color:#ffcd87}
+#links a[aria-current]::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;
+  background:#ffbb621c;box-shadow:inset 0 0 0 1px #ffc57252;
+}
+#links a:focus-visible,nav.top button:focus-visible{outline:2px solid #ffcd87;outline-offset:2px}
+#links a:active,nav.top button:active{background-color:#ffc57233}
+@media(prefers-reduced-motion:no-preference){
+  #links a,nav.top button{transition:background-color 160ms,color 160ms,transform 120ms}
+  #links a:active,nav.top button:active{transform:scale(.94)}
+  @media(min-width:781px){
+    #links a[aria-current]::before{view-transition-name:current-page}
+    ::view-transition-group(current-page){animation-duration:280ms;animation-timing-function:ease-in-out}
+  }
+}
 .top button{display:none}
 .book{width:min(1100px,90%);margin:50px auto}
 .book h1,.book h2,#lesson h2{font:normal clamp(38px,6vw,72px)/1.1 Georgia;margin:10px 0 30px}
@@ -46,3 +62,43 @@ dialog button{float:right}
 .choices{grid-template-columns:1fr 1fr;gap:8px}
 .choices button{font-size:14px;padding:12px 2px}
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 280ms;
+    animation-timing-function: ease-in-out;
+  }
+
+  @supports not (view-transition-name: root) {
+    body:not([data-page=index]) main, #lesson { animation: page-in 240ms ease-out; }
+    @keyframes page-in { from { opacity: 0; } }
+  }
+
+  #cards button, dialog button {
+    transition: transform 160ms ease-out, background-color 180ms, color 180ms;
+  }
+  #cards small { transition: color 180ms; }
+  #cards button:hover { transform: translateY(-3px); }
+  #cards button:active { transform: scale(.98); }
+
+  /* Keep the dialog in the top layer until its exit transition finishes. */
+  dialog {
+    opacity: 0;
+    transform: translateY(12px) scale(.96);
+    transition: opacity 180ms, transform 220ms ease-out,
+      display 220ms allow-discrete, overlay 220ms allow-discrete;
+  }
+  dialog[open] { opacity: 1; transform: none; }
+  dialog::backdrop {
+    opacity: 0;
+    transition: opacity 220ms, display 220ms allow-discrete, overlay 220ms allow-discrete;
+  }
+  dialog[open]::backdrop { opacity: 1; }
+  @starting-style {
+    dialog[open] { opacity: 0; transform: translateY(12px) scale(.96); }
+    dialog[open]::backdrop { opacity: 0; }
+  }
+}
+#cards button:hover small { color: inherit; }

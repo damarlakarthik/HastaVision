@@ -50,9 +50,33 @@
 
   .panel { background: linear-gradient(180deg, var(--panel-2), var(--panel)); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
 
-  .tabs { display: inline-flex; padding: 4px; gap: 4px; border: 1px solid var(--line); border-radius: 12px; margin-bottom: 14px; }
-  .tab { border: 0; background: transparent; color: var(--muted); font: inherit; font-weight: 500; padding: 8px 16px; border-radius: 9px; cursor: pointer; }
-  .tab[aria-selected="true"] { background: var(--gold); color: #2a1305; }
+  .tabs {
+    position: relative; isolation: isolate; display: grid; grid-template-columns: 1fr 1fr;
+    width: min(100%, 350px); padding: 4px; margin-bottom: 14px;
+    background: #180709; border: 1px solid var(--line); border-radius: 999px;
+  }
+  .tabs::before {
+    content: ""; position: absolute; z-index: -1; inset: 4px auto 4px 4px;
+    width: calc(50% - 4px); border-radius: inherit;
+    background: linear-gradient(120deg, #ffdb98, #edb05c);
+    box-shadow: inset 0 1px #fff5, 0 3px 10px #0004;
+  }
+  .tabs:has(#tab-upload[aria-selected="true"])::before { transform: translateX(100%); }
+  .tab {
+    display: flex; align-items: center; justify-content: center; gap: 7px;
+    border: 0; border-radius: inherit; padding: 10px 4px; min-height: 42px;
+    background: transparent; color: #dcc3aa; cursor: pointer;
+    font: inherit; font-size: 14px; font-weight: 600;
+  }
+  .tab svg { width: 18px; height: 18px; flex: none; }
+  .tab:hover { color: var(--cream); background: #ffffff0d; }
+  .tab[aria-selected="true"] { color: #2a1305; }
+  @media (max-width: 370px) { .tab svg { display: none; } }
+  @media (prefers-reduced-motion: no-preference) {
+    .tabs::before { transition: transform 260ms cubic-bezier(.22,.8,.25,1); }
+    .tab { transition: color 180ms, background-color 180ms, transform 120ms; }
+    .tab:active { transform: scale(.95); }
+  }
   .tab:focus-visible, button:focus-visible, .drop:focus-visible { outline: 2px solid var(--gold-soft); outline-offset: 2px; }
 
   .stage { position: relative; width: 100%; aspect-ratio: 4 / 3; background: #0d0304; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); }

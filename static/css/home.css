@@ -12,9 +12,16 @@ main{padding:105px 0 80px;margin-left:9%;animation:enter .7s ease-out}
 h1{font:normal 8.3vw/1 Georgia,serif;letter-spacing:-.055em;margin:.18em 0}
 p{color:#e8d7c6;font-size:clamp(17px,1.4vw,22px);line-height:1.6;max-width:min(38vw,23em);margin:0;text-wrap:balance}
 .actions{display:flex;gap:14px;margin-top:34px}
-.actions a{display:flex;align-items:center;justify-content:center;gap:10px;padding:16px 22px;border:1px solid #dfac63;border-radius:8px;background:#210909bd;font-size:15px;transition:transform .2s}
+.actions a{display:flex;align-items:center;justify-content:center;gap:10px;padding:16px 22px;border:1px solid #dfac63;border-radius:999px;background:#210909db;font-size:15px;font-weight:600;box-shadow:0 4px 14px #10050540;transition:transform 160ms,box-shadow 180ms,background-color 180ms}
 .actions a:first-child{background:linear-gradient(115deg,#ffdd99,#e5a653);color:#230908}
-.actions a:hover{transform:translateY(-3px)}
+.actions a:focus-visible{outline:2px solid #ffdb98;outline-offset:4px}
+@media(hover:hover){
+.actions a:hover{background-color:#462018;box-shadow:0 5px 20px #eda74b33}
+}
+@media(prefers-reduced-motion:no-preference){
+.actions a:hover{transform:translateY(-2px)}
+.actions a:active{transform:scale(.96)}
+}
 svg{width:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
 @keyframes enter{from{opacity:0;transform:translateY(12px)}}
 @media(min-aspect-ratio:16/9){body:before{background-size:cover,auto 100%}}
@@ -31,6 +38,7 @@ p{max-width:22em;margin:auto;font-size:16px}
 .actions{justify-content:center;gap:10px;margin-top:22px}
 .actions a{font-size:14px;padding:14px 3vw;gap:6px}
 }
+@media(max-width:370px){.actions a{font-size:13px;padding:13px 9px}.actions svg{width:16px}}
 @media(max-width:820px) and (orientation:landscape){.actions a{padding:10px;font-size:13px}main{margin-left:5%}}
 @media(prefers-reduced-motion:reduce){main{animation:none}.actions a{transition:none}}
 body:before{mask-image:linear-gradient(transparent max(0%,calc(50% - 28.125vw)),#000 max(6%,calc(50% - 24vw)),#000 min(94%,calc(50% + 24vw)),transparent min(100%,calc(50% + 28.125vw)))}
