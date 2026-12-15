@@ -8,9 +8,20 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/recognize.css?v=3">
-<link rel="stylesheet" href="css/site.css?v=3"><script type="module" src="js/site.js?v=3"></script></head>
-<body data-page="recognize"><nav class="top"><a href="index.html"><img src="hv.svg" width="40" height="40" alt="HastaVision"></a><button aria-expanded="false" aria-controls="links">Menu ☰</button><div id="links"><a href="index.html" >Home</a><a href="recognize.html" aria-current="page"><i class="nav-marker" aria-hidden="true"></i>Recognize</a><a href="library.html" >Mudra Library</a><a href="practice.html" >Practice</a><a href="quiz.html" >Quiz</a><a href="about.html" >About</a></div></nav>
+<link rel="stylesheet" href="css/recognize.css?v=4">
+<link rel="stylesheet" href="css/site.css?v=4">
+<script type="module" src="js/site.js?v=5"></script>
+</head>
+<body data-page="recognize">
+<nav class="top"><a href="index.html"><img src="hv.svg" width="40" height="40" alt="HastaVision"></a><button aria-expanded="false" aria-controls="links">Menu ☰</button><div id="links">
+    <a href="index.html" >Home</a>
+    <a href="recognize.html" aria-current="page"><i class="nav-marker" aria-hidden="true"></i>Recognize</a>
+    <a href="library.html" >Mudra Library</a>
+    <a href="practice.html" >Practice</a>
+    <a href="quiz.html" >Quiz</a>
+    <a href="about.html" >About</a>
+  </div>
+</nav>
 <div class="wrap">
   <header>
 
@@ -48,6 +59,7 @@
           <b>Drop an image here</b>
           or click to choose a photo (JPG, PNG, WebP)
         </div>
+        <div id="samples" class="samples"></div>
         <input type="file" id="file" accept="image/*" hidden>
         <div class="up-stage" id="upStage" hidden>
           <img id="upImg" alt="Uploaded hand image">
@@ -62,7 +74,7 @@
     </section>
 
     <section class="panel result" aria-label="Prediction" aria-live="polite">
-      <div class="idle" id="idle">
+      <div class="idle" id="idle" role="status">
         <div>
           <div class="big" id="idleTitle">Awaiting a mudra</div>
           <div id="idleMsg">Start the camera or upload a photo to see the prediction.</div>
@@ -92,6 +104,6 @@
   <footer>Images are processed by the model on this server and are not stored. Predictions are statistical guesses, so low-confidence results are worth double-checking.</footer>
 </div>
 
-<script type="module" src="js/recognize.js?v=3"></script>
+<script type="module" src="js/recognize.js?v=5"></script>
 </body>
 </html>

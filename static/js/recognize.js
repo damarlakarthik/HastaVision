@@ -58,19 +58,37 @@ function drawBox(ctx, r, dashed) {
   ctx.strokeRect(r.x, r.y, r.side, r.side); ctx.restore();
 }
 
-function cropToSnap(source, r) { snapCtx.drawImage(source, r.x, r.y, r.side, r.side, 0, 0, 224, 224); }
-function stretchToSnap(img) { snapCtx.drawImage(img, 0, 0, 224, 224); }   // mirrors the training resize
+function cropToSnap(source, r) { snapCtx.clearRect(0, 0, 224, 224); snapCtx.drawImage(source, r.x, r.y, r.side, r.side, 0, 0, 224, 224); }
+function stretchToSnap(img) { snapCtx.clearRect(0, 0, 224, 224); snapCtx.drawImage(img, 0, 0, 224, 224); }   // mirrors the training resize
 const canvasBlob = (c) => new Promise((res) => c.toBlob(res, "image/jpeg", 0.92));
 
-async function predictBlob(blob, name = "frame.jpg") {
+let session = new AbortController();
+function resetSession() {
+  session.abort();
+  session = new AbortController();
+  inflight = false;
+  document.dispatchEvent(new Event("recognitionreset"));
+  return session.signal;
+}
+
+async function predictBlob(signal, blob, name = "frame.jpg") {
   const fd = new FormData(); fd.append("file", blob, name);
-  const r = await fetch("/api/predict", { method: "POST", body: fd });
-  if (!r.ok) {
-    let msg = "Prediction failed (" + r.status + ").";
-    try { msg = (await r.json()).detail || msg; } catch {}
-    throw new Error(msg);
+  const timeout = AbortSignal.timeout(15000);
+  try {
+    const r = await fetch("/api/predict", {
+      method: "POST", body: fd, signal: AbortSignal.any([signal, timeout])
+    });
+    if (!r.ok) {
+      let msg = "Prediction failed (" + r.status + ").";
+      try { msg = (await r.json()).detail || msg; } catch {}
+      throw new Error(msg);
+    }
+    return await r.json();
+  } catch (error) {
+    if (timeout.aborted) throw new Error("Recognition timed out. Please retry.");
+    if (error instanceof TypeError) throw new Error("Cannot reach the server. Check your connection and retry.");
+    throw error;
   }
-  return r.json();
 }
 
 const smooth = (prev, p) => (prev ? prev.map((v, i) => 0.55 * p[i] + 0.45 * v) : p.slice());
@@ -92,7 +110,7 @@ function render(probs, latency, live) {
   let cls = "badge", text;
   if (p0 >= 0.75) text = live && streak.n >= 4 ? "High confidence · stable" : "High confidence";
   else if (p0 >= 0.5) { cls += " mid"; text = "Likely match"; }
-  else { cls += " low"; text = "Low confidence · best guess"; }
+  else { cls += " low"; text = "Low confidence · centre your hand in better light"; }
   el.badge.className = cls; el.badge.textContent = text;
 
   // Keep each rank mounted so its bar can interpolate between predictions.
@@ -136,14 +154,26 @@ async function startCamera() {
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
     notice("Camera access needs HTTPS (or localhost). Open the site over a secure address."); return;
   }
+  const signal = resetSession();
+  el.camBtn.disabled = true;
   try {
-    stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user", width: { ideal: 960 }, height: { ideal: 720 } }, audio: false });
+    const camera = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user", width: { ideal: 960 }, height: { ideal: 720 } }, audio: false });
+    if (signal.aborted) {
+      camera.getTracks().forEach(track => track.stop());
+      return;
+    }
+    stream = camera;
+    el.video.srcObject = stream;
+    await el.video.play();
+    if (signal.aborted) return;
   } catch (e) {
+    if (signal.aborted) return;
+    stopCamera();
     notice(e.name === "NotAllowedError" ? "Camera permission was denied. Allow it in the browser address bar and try again."
       : "Could not open the camera: " + e.message);
     return;
   }
-  el.video.srcObject = stream; await el.video.play();
+  el.camBtn.disabled = false;
   el.overlay.width = el.video.videoWidth; el.overlay.height = el.video.videoHeight;
   $("#stage").style.aspectRatio = `${el.video.videoWidth} / ${el.video.videoHeight}`;
   el.camPlaceholder.hidden = true;
@@ -152,10 +182,12 @@ async function startCamera() {
   running = true;
   $("#stage").classList.add("scanning");
   showIdle("Looking for your hand…", "Hold one hand in front of the camera.");
-  requestAnimationFrame(loop);
+  requestAnimationFrame(() => loop(signal));
 }
 
 function stopCamera() {
+  resetSession();
+  el.camBtn.disabled = false;
   running = false;
   $("#stage").classList.remove("scanning");
   if (stream) stream.getTracks().forEach((t) => t.stop());
@@ -166,9 +198,9 @@ function stopCamera() {
   showIdle("Awaiting a mudra", "Start the camera or upload a photo to see the prediction.");
 }
 
-function loop() {
-  if (!running) return;
-  requestAnimationFrame(loop);
+function loop(signal) {
+  if (signal.aborted || !running) return;
+  requestAnimationFrame(() => loop(signal));
   const v = el.video;
   if (v.readyState < 2 || v.currentTime === lastVideoTime) return;
   lastVideoTime = v.currentTime;
@@ -200,56 +232,97 @@ function loop() {
   cropToSnap(v, rect);
   el.snap.toBlob(async (blob) => {
     try {
-      const data = await predictBlob(blob);
-      if (!running) return;
+      const data = await predictBlob(signal, blob);
+      if (signal.aborted) return;
       ema = smooth(ema, data.probs);
       render(ema, data.latency_ms, true);
       notice("");
-    } catch (e) { notice(e.message); }
-    finally { inflight = false; }
+    } catch (e) { if (!signal.aborted) notice(e.message); }
+    finally { if (!signal.aborted) inflight = false; }
   }, "image/jpeg", 0.92);
 }
 
 /* ---------- upload ---------- */
-async function handleFile(file) {
+async function handleFile(file, sample) {
   notice("");
-  if (!file || !file.type.startsWith("image/")) { notice("Please choose an image file."); return; }
-  const img = el.upImg;
-  img.src = URL.createObjectURL(file);
-  try { await img.decode(); } catch { notice("This image format cannot be opened by the browser. Try JPG or PNG."); return; }
-
-  el.upStage.hidden = false;
-  const nw = img.naturalWidth, nh = img.naturalHeight;
-  el.upOverlay.width = nw; el.upOverlay.height = nh;
-  const ctx = el.upOverlay.getContext("2d"); ctx.clearRect(0, 0, nw, nh);
-  el.body.classList.add("busy");
-
-  let blob = file, cropped = false;
-  if (el.autoUp.checked && lmImage) {
-    const res = lmImage.detect(img);
-    const lm = res.landmarks && res.landmarks[0];
-    if (lm) {
-      const rect = squareFromLandmarks(lm, nw, nh);
-      drawHand(ctx, lm, nw, nh); drawBox(ctx, rect, false);
-      cropToSnap(img, rect); blob = await canvasBlob(el.snap); cropped = true;
-    } else notice("No hand was detected, so the whole image was classified instead.");
-  }
-  if (!cropped) stretchToSnap(img);
-
+  if (!sample && !file) return;
+  const signal = resetSession();
+  showIdle("Recognising…", "Checking your image.");
+  el.upStage.hidden = true;
+  el.upOverlay.width = 0;
+  snapCtx.clearRect(0, 0, 224, 224);
+  // Keep each decode and detector input independent from earlier selections.
+  const img = el.upImg.cloneNode(false);
+  img.removeAttribute("src");
+  const autoCrop = el.autoUp.checked;
+  let url;
   try {
-    const data = await predictBlob(blob, file.name || "upload.jpg");
+    if (!sample && !file.type.startsWith("image/")) throw new Error("Please choose an image file.");
+    if (sample) {
+      const response = await fetch(sample, { signal });
+      if (!response.ok) throw new Error("Sample unavailable. Try another photo.");
+      file = await response.blob();
+      if (signal.aborted) return;
+    }
+    url = URL.createObjectURL(file);
+    img.src = url;
+    await img.decode();
+    if (signal.aborted) return;
+    el.upImg.replaceWith(img);
+    el.upImg = img;
+    el.upStage.hidden = false;
+    const nw = img.naturalWidth, nh = img.naturalHeight;
+    el.upOverlay.width = nw; el.upOverlay.height = nh;
+    const ctx = el.upOverlay.getContext("2d"); ctx.clearRect(0, 0, nw, nh);
+
+    let blob = file, cropped = false;
+    if (autoCrop && !lmImage) {
+      // The first upload can arrive while the detector is still loading.
+      showIdle("Recognising…", "Preparing hand detection.");
+      await Promise.race([trackingReady, new Promise(resolve => setTimeout(resolve, 6000))]);
+      if (signal.aborted) return;
+      showIdle("Recognising…", "Checking your image.");
+      if (!lmImage) notice("Hand detection unavailable. Using the whole image.");
+    }
+    if (autoCrop && lmImage) {
+      const res = lmImage.detect(img);
+      const lm = res.landmarks && res.landmarks[0];
+      if (lm) {
+        const rect = squareFromLandmarks(lm, nw, nh);
+        drawHand(ctx, lm, nw, nh); drawBox(ctx, rect, false);
+        cropToSnap(img, rect); blob = await canvasBlob(el.snap); cropped = true;
+      } else notice("No hand was detected, so the whole image was classified instead.");
+    }
+    if (!cropped) stretchToSnap(img);
+
+    if (signal.aborted) return;
+    const data = await predictBlob(signal, blob, cropped ? "crop.jpg" : file.name || "upload.webp");
+    if (signal.aborted) return;
     streak = { label: null, n: 0 };
     render(data.probs, data.latency_ms, false);
-  } catch (e) { notice(e.message); el.body.classList.remove("busy"); }
+  } catch (e) {
+    if (signal.aborted) return;
+    showIdle("Try again", "Upload another image or retry.");
+    notice(e.name === "EncodingError" ? "Cannot open this image. Try JPG or PNG." : e.message);
+  } finally {
+    if (url) URL.revokeObjectURL(url);
+  }
 }
 
 /* ---------- wiring ---------- */
+$("#samples")?.addEventListener("click", event => {
+  const button = event.target.closest("button");
+  if (button) handleFile(null, button.dataset.src);
+});
 document.querySelectorAll(".tab").forEach((t) => t.addEventListener("click", () => {
+  if (t.getAttribute("aria-selected") === "true") return;
+  stopCamera();
+  el.upStage.hidden = true;
   const tab = t.dataset.tab;
   document.querySelectorAll(".tab").forEach((x) => x.setAttribute("aria-selected", String(x === t)));
   $("#pane-live").hidden = tab !== "live"; $("#pane-upload").hidden = tab !== "upload";
   notice("");
-  if (tab !== "live" && running) stopCamera();
+
   if (tab === "upload" && el.upStage.hidden) showIdle("Awaiting a mudra", "Upload a photo of a hand to see the prediction.");
 }));
 if(location.hash==="#upload") document.getElementById("tab-upload").click();
@@ -269,8 +342,23 @@ window.addEventListener("paste", (e) => {
 el.autoLive.addEventListener("change", () => (el.autoUp.checked = el.autoLive.checked));
 el.autoUp.addEventListener("change", () => (el.autoLive.checked = el.autoUp.checked));
 
+const trackingReady = initTracking();
 (async function init() {
   try { classes = await (await fetch("/api/classes")).json(); }
   catch { notice("Cannot reach the server. Is the backend running?"); }
-  initTracking();
 })();
+
+document.addEventListener("targetchange", () => {
+  if (running) {
+    resetSession();
+    ema = null;
+    streak = { label: null, n: 0 };
+    const signal = session.signal;
+    requestAnimationFrame(() => loop(signal));
+  } else if (!$("#pane-upload").hidden) {
+    resetSession();
+    el.upStage.hidden = true;
+  }
+  notice("");
+  showIdle("Awaiting a mudra", "Show the selected gesture or upload a photo.");
+});

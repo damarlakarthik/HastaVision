@@ -153,3 +153,37 @@ dialog button{float:right}
     linear-gradient(#ffdeb312 0 0) right 76%/41% 8%;
   background-repeat:no-repeat;border-radius:12px;
 }
+
+.practice-progress {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 16px auto;
+}
+.practice-progress progress {flex: 1 1 140px; accent-color: #ffcc80}
+.practice-progress button, .samples button {
+  min-height: 44px;
+  background: #240e0c;
+  color: #ffcc80;
+  border: 1px solid #815532;
+  border-radius: 10px;
+  cursor: pointer;
+}
+:focus-visible {outline: 3px solid #ffcc80; outline-offset: 3px}
+.samples {margin: 16px 0}
+.sample-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 8px;
+  overflow-wrap: anywhere;
+}
+.samples button {width: 100%; padding: 6px; font: inherit}
+.samples img {display: block; width: 100%; height: 84px; object-fit: contain}
+.samples a {color: #ffcc80}
+#round .cta {margin-bottom: 8px}
+@media (max-width: 600px) {
+  .top a, .top button, .tab {min-height: 44px}
+  .samples button {font-size: 13px}
+}
