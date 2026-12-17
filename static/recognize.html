@@ -8,9 +8,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/recognize.css?v=4">
+<link rel="stylesheet" href="css/recognize.css?v=5">
 <link rel="stylesheet" href="css/site.css?v=4">
-<script type="module" src="js/site.js?v=5"></script>
+<script type="module" src="js/site.js?v=6"></script>
 <link rel="preload" as="fetch" crossorigin href="https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task">
 </head>
 <body data-page="recognize">
@@ -31,6 +31,7 @@
       <div class="sub">Bharatanatyam Asamyuta Hasta classifier · EfficientNetB0</div>
     </div>
     <div class="pill" id="trackStatus"><i></i><span>Hand tracking: loading…</span></div>
+    <button id="toggleExamples" hidden>Pause examples</button>
   </header>
 
   <main class="grid">
@@ -101,6 +102,15 @@
       </div>
     </section>
   </main>
+
+  <aside id="examples" aria-label="Mudras to try" hidden>
+    <h2>Mudras to try</h2>
+    <div class="example-row">
+      <div class="example-strip"></div>
+      <div class="example-strip"></div>
+    </div>
+  </aside>
+  <div class="book example-guide"><dialog aria-label="Mudra guide"></dialog></div>
 
   <footer>Images are processed by the model on this server and are not stored. Predictions are statistical guesses, so low-confidence results are worth double-checking.</footer>
 </div>

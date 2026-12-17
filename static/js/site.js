@@ -32,21 +32,22 @@ const credits = m => '<div class="credit">' + m.photos.map(p =>
 ).join('<br>') + '</div>';
 const shots = m => '<div class="shots">' + m.photos.map(p => `<img src="${p.src}" alt="${m.name} reference">`).join('') + '</div>' + credits(m);
 
-function library(all) {
+function showMudra(m, card) {
   const dialog = $('dialog');
-  function show(m, card) {
-    const action = m.modelIndex == null ? '<p>Study only · The photos illustrate Padmakosha and Mukula as opening and closing cues. Repeat the movement.</p>' :
-      `<a class="cta" href="practice.html?id=${m.id}">Practice ${m.name} →</a>`;
-    dialog.innerHTML = `<button aria-label="Close">✕</button><small>${m.meaning}</small><h2>${m.name}</h2>
-      ${shots(m)}<p>${m.formation} ${m.significance}</p><p><b>Uses</b> · ${m.usage}</p>${action}`;
-    $('dialog button').onclick = () => dialog.close();
-    const rect = card.getBoundingClientRect();
-    const x = rect.left + rect.width / 2 - innerWidth / 2;
-    const y = rect.top + rect.height / 2 - innerHeight / 2;
-    dialog.style.setProperty('--card-position', `translate(${x}px,${y}px) scale(.48)`);
-    dialog.showModal();
-    dialog.scrollTop = 0;
-  }
+  const action = m.modelIndex == null ? '<p>Study only · The photos illustrate Padmakosha and Mukula as opening and closing cues. Repeat the movement.</p>' :
+    `<a class="cta" href="practice.html?id=${m.id}">Practice ${m.name} →</a>`;
+  dialog.innerHTML = `<button aria-label="Close">✕</button><small>${m.meaning}</small><h2>${m.name}</h2>
+    ${shots(m)}<p>${m.formation} ${m.significance}</p><p><b>Uses</b> · ${m.usage}</p>${action}`;
+  $('dialog button').onclick = () => dialog.close();
+  const rect = card.getBoundingClientRect();
+  const x = rect.left + rect.width / 2 - innerWidth / 2;
+  const y = rect.top + rect.height / 2 - innerHeight / 2;
+  dialog.style.setProperty('--card-position', `translate(${x}px,${y}px) scale(.48)`);
+  dialog.showModal();
+  dialog.scrollTop = 0;
+}
+
+function library(all) {
   function draw() {
     const term = $('input').value.trim().toLowerCase();
     const cards = $('#cards');
@@ -55,7 +56,7 @@ function library(all) {
       if (![m.name,m.meaning,m.usage,m.alias].join(' ').toLowerCase().includes(term)) continue;
       const b = document.createElement('button');
       b.innerHTML = `<img loading="lazy" src="${m.photos[0].src}" alt=""><small>${String(m.id).padStart(2,'0')} · ${m.modelIndex == null ? 'Study only' : m.meaning}</small><span>${m.name}${completed.has(m.id) ? ' <span aria-label="Completed">✓</span>' : ''}</span>`;
-      b.onclick = () => show(m, b);
+      b.onclick = () => showMudra(m, b);
       cards.append(b);
     }
     if (!cards.childElementCount) cards.textContent = 'No matching gestures. Try another name or use.';
@@ -179,6 +180,39 @@ function quiz(list) {
   round();
 }
 
+function showExamples(list) {
+  const examples = $('#examples');
+  const toggle = $('#toggleExamples');
+  const poses = shuffle(list.filter(m => m.modelIndex != null));
+  examples.querySelectorAll('.example-strip').forEach((strip, side) => {
+    const track = document.createElement('div');
+    track.className = 'example-track';
+    const group = document.createElement('div');
+    for (const pose of poses.filter((_, index) => index % 2 === side)) {
+      const card = document.createElement('button');
+      card.dataset.id = pose.id;
+      card.setAttribute('aria-haspopup', 'dialog');
+      card.innerHTML = `<img src="${pose.photos[0].src}" decoding="async" fetchpriority="low" alt="">${pose.name}`;
+      group.append(card);
+    }
+    // Two identical groups let the animation wrap without a visible jump.
+    const copy = group.cloneNode(true);
+    copy.setAttribute('aria-hidden', 'true');
+    for (const card of copy.children) card.tabIndex = -1;
+    track.append(group, copy);
+    strip.append(track);
+  });
+  examples.onclick = event => {
+    const card = event.target.closest('button');
+    if (card) showMudra(poses.find(m => m.id === Number(card.dataset.id)), card);
+  };
+  toggle.onclick = () => {
+    const paused = examples.classList.toggle('paused');
+    toggle.textContent = paused ? 'Resume examples' : 'Pause examples';
+  };
+  examples.hidden = toggle.hidden = false;
+}
+
 if (page === 'recognize') {
   try {
     const list = await (await fetch('data/mudras.json')).json();
@@ -188,6 +222,7 @@ if (page === 'recognize') {
         return `<div><button data-src="${photo.src}"><img src="${photo.src}" alt="">${m.name}</button>
           ${credits({photos: [photo]})}</div>`;
       }).join('') + '</div>';
+    showExamples(list);
   } catch {
     $('#samples').hidden = true;
   }

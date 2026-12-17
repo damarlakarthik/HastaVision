@@ -153,3 +153,69 @@
 @media (prefers-reduced-motion: reduce) {
   .bar .fill { transition: none; }
 }
+
+/* Reference photos stay outside the camera and prediction panels. */
+.example-guide.book { margin: 0; }
+#toggleExamples, .example-strip button {
+  border: 1px solid var(--line);
+  color: var(--gold-soft);
+  background: var(--panel);
+  cursor: pointer;
+}
+#toggleExamples { display: none; border-radius: 24px; padding: 8px 12px; font-size: 12px; }
+#toggleExamples:hover, .example-strip button:hover { border-color: var(--gold); }
+.example-strip button {
+  display: block;
+  width: 120px;
+  flex: none;
+  padding: 6px 6px 8px;
+  border-radius: 14px;
+  font: 15px/1.25 Georgia, serif;
+}
+.example-strip img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+  border-radius: 9px;
+  margin-bottom: 6px;
+  background: #110605;
+}
+.example-strip button:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+#examples { margin-top: 22px; }
+#examples h2 { margin: 0 0 12px; font: 24px Georgia, serif; }
+.example-row, .example-track > div { display: flex; gap: 12px; }
+.example-row, .example-strip { overflow: auto; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+.example-strip { flex: none; }
+.example-track > [aria-hidden] { display: none; }
+
+@media (min-width: 1140px) {
+  [data-page=recognize] .wrap:has(#examples:not([hidden])) {
+    position: relative;
+    max-width: 1432px;
+    padding-inline: 164px;
+  }
+  #examples { margin: 0; }
+  #examples h2 { display: none; }
+  .example-row { display: contents; }
+  .example-strip { position: absolute; top: 22px; bottom: 40px; width: 128px; }
+  .example-strip:first-of-type { left: 18px; }
+  .example-strip:last-of-type { right: 18px; }
+  .example-track > div { flex-direction: column; align-items: center; padding-bottom: 12px; }
+}
+
+@media (min-width: 1140px) and (prefers-reduced-motion: no-preference) {
+  #toggleExamples { display: block; }
+  .example-strip:not(:has(:focus-visible)) {
+    overflow: clip;
+    mask-image: linear-gradient(transparent, black 7%, black 93%, transparent);
+  }
+  .example-strip:not(:has(:focus-visible)) .example-track {
+    animation: examples-down 85s linear infinite;
+  }
+  .example-strip:last-of-type .example-track { animation-delay: -3s; }
+  .example-strip:not(:has(:focus-visible)) [aria-hidden] { display: flex; }
+  #examples.paused .example-track, #examples .example-strip:hover .example-track,
+  body:has(.example-guide dialog[open]) #examples .example-track { animation-play-state: paused; }
+  @keyframes examples-down { from { transform: translateY(-50%); } to { transform: translateY(0); } }
+}
