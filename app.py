@@ -47,6 +47,7 @@ async def lifespan(app: FastAPI):
     if n_out != len(classes):
         raise RuntimeError(f"Model has {n_out} outputs but classes.json lists {len(classes)} classes.")
 
+    model = tf.function(model, autograph=False)
     model(np.zeros((1, *IMG_SIZE, 3), dtype="float32"), training=False)   # warm-up
     state["model"], state["classes"] = model, classes
     print(f"Loaded {MODEL_PATH.name} with {n_out} classes")

@@ -21,6 +21,7 @@ const snapCtx = el.snap.getContext("2d");
 let classes = [];                 // [{name, meaning, usage}] in model output order
 let lmVideo = null, lmImage = null, lmModule = null;
 let stream = null, running = false, inflight = false;
+let previewStarted, firstHand, firstResult;
 let lastSent = 0, lastVideoTime = -1, lastSeen = 0, ema = null, streak = { label: null, n: 0 };
 
 /* ---------- helpers ---------- */
@@ -130,22 +131,37 @@ function render(probs, latency, live) {
 }
 
 /* ---------- hand tracking (MediaPipe Tasks, runs in the browser) ---------- */
-async function initTracking() {
-  try {
-    lmModule = await import(`${TASKS_URL}/vision_bundle.mjs`);
-    const fileset = await lmModule.FilesetResolver.forVisionTasks(`${TASKS_URL}/wasm`);
-    const make = async (mode, delegate) => lmModule.HandLandmarker.createFromOptions(fileset, {
-      baseOptions: { modelAssetPath: HAND_MODEL, delegate }, runningMode: mode, numHands: 1,
-      minHandDetectionConfidence: 0.5, minHandPresenceConfidence: 0.5, minTrackingConfidence: 0.5,
-    });
-    try { lmVideo = await make("VIDEO", "GPU"); } catch { lmVideo = await make("VIDEO", "CPU"); }
-    lmImage = await make("IMAGE", "CPU");
-    setStatus("ready", "Hand tracking: ready");
-  } catch (e) {
-    console.warn("Hand tracking unavailable:", e);
-    lmVideo = lmImage = null;
-    setStatus("off", "Hand tracking unavailable · using centre box");
-  }
+// Share the runtime, but only construct detectors for modes the user visits.
+const runtime = (async () => {
+  lmModule = await import(`${TASKS_URL}/vision_bundle.mjs`);
+  return lmModule.FilesetResolver.forVisionTasks(`${TASKS_URL}/wasm`);
+})();
+
+async function makeDetector(runningMode, delegate) {
+  const fileset = await runtime;
+  return lmModule.HandLandmarker.createFromOptions(fileset, {
+    baseOptions: { modelAssetPath: HAND_MODEL, delegate }, runningMode, numHands: 1,
+    minHandDetectionConfidence: 0.5, minHandPresenceConfidence: 0.5, minTrackingConfidence: 0.5,
+  });
+}
+
+let videoReady, imageReady, videoFailed = false;
+function prepareTracking(tab) {
+  const upload = tab === "upload";
+  const ready = upload
+    ? (imageReady ??= makeDetector("IMAGE", "CPU").then(detector => { lmImage = detector; }))
+    : (videoReady ??= makeDetector("VIDEO", "GPU")
+        .catch(() => makeDetector("VIDEO", "CPU"))
+        .then(detector => { lmVideo = detector; }));
+  const active = () => !$("#pane-" + tab).hidden;
+  setStatus("", "Preparing hand tracking…");
+  return ready.then(() => {
+    if (active()) setStatus("ready", "Hand tracking: ready");
+  }, error => {
+    if (!upload) videoFailed = true;
+    console.warn("Hand tracking unavailable:", error);
+    if (active()) setStatus("off", upload ? "Using whole image" : "Using centre box");
+  });
 }
 
 /* ---------- live camera ---------- */
@@ -156,8 +172,10 @@ async function startCamera() {
   }
   const signal = resetSession();
   el.camBtn.disabled = true;
+  el.camBtn.textContent = "Opening camera…";
+  const started = performance.now();
   try {
-    const camera = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user", width: { ideal: 960 }, height: { ideal: 720 } }, audio: false });
+    const camera = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user", width: { ideal: 640 }, height: { ideal: 480 } }, audio: false });
     if (signal.aborted) {
       camera.getTracks().forEach(track => track.stop());
       return;
@@ -174,6 +192,10 @@ async function startCamera() {
     return;
   }
   el.camBtn.disabled = false;
+  performance.measure("Camera startup", { start: started });
+  previewStarted = performance.now();
+  firstHand = firstResult = false;
+  lastSent = -Infinity;
   el.overlay.width = el.video.videoWidth; el.overlay.height = el.video.videoHeight;
   $("#stage").style.aspectRatio = `${el.video.videoWidth} / ${el.video.videoHeight}`;
   el.camPlaceholder.hidden = true;
@@ -208,11 +230,20 @@ function loop(signal) {
   const w = v.videoWidth, h = v.videoHeight, ctx = el.overlay.getContext("2d");
   ctx.clearRect(0, 0, w, h);
 
+  // Avoid sending background frames while the detector downloads.
+  if (el.autoLive.checked && !lmVideo && !videoFailed) return;
   let handRect = null;
   if (lmVideo) {
     const res = lmVideo.detectForVideo(v, performance.now());
     const lm = res.landmarks && res.landmarks[0];
-    if (lm) { handRect = squareFromLandmarks(lm, w, h); drawHand(ctx, lm, w, h); }
+    if (lm) {
+      handRect = squareFromLandmarks(lm, w, h);
+      drawHand(ctx, lm, w, h);
+      if (!firstHand) {
+        performance.measure("Preview to first hand", { start: previewStarted });
+        firstHand = true;
+      }
+    }
   }
 
   const tracking = el.autoLive.checked && lmVideo;
@@ -236,6 +267,10 @@ function loop(signal) {
       if (signal.aborted) return;
       ema = smooth(ema, data.probs);
       render(ema, data.latency_ms, true);
+      if (!firstResult) {
+        performance.measure("First prediction including upload", { start: now });
+        firstResult = true;
+      }
       notice("");
     } catch (e) { if (!signal.aborted) notice(e.message); }
     finally { if (!signal.aborted) inflight = false; }
@@ -279,7 +314,7 @@ async function handleFile(file, sample) {
     if (autoCrop && !lmImage) {
       // The first upload can arrive while the detector is still loading.
       showIdle("Recognising…", "Preparing hand detection.");
-      await Promise.race([trackingReady, new Promise(resolve => setTimeout(resolve, 6000))]);
+      await Promise.race([prepareTracking("upload"), new Promise(resolve => setTimeout(resolve, 6000))]);
       if (signal.aborted) return;
       showIdle("Recognising…", "Checking your image.");
       if (!lmImage) notice("Hand detection unavailable. Using the whole image.");
@@ -321,6 +356,7 @@ document.querySelectorAll(".tab").forEach((t) => t.addEventListener("click", () 
   const tab = t.dataset.tab;
   document.querySelectorAll(".tab").forEach((x) => x.setAttribute("aria-selected", String(x === t)));
   $("#pane-live").hidden = tab !== "live"; $("#pane-upload").hidden = tab !== "upload";
+  prepareTracking(tab);
   notice("");
 
   if (tab === "upload" && el.upStage.hidden) showIdle("Awaiting a mudra", "Upload a photo of a hand to see the prediction.");
@@ -342,7 +378,7 @@ window.addEventListener("paste", (e) => {
 el.autoLive.addEventListener("change", () => (el.autoUp.checked = el.autoLive.checked));
 el.autoUp.addEventListener("change", () => (el.autoLive.checked = el.autoUp.checked));
 
-const trackingReady = initTracking();
+if (!$("#pane-live").hidden) prepareTracking("live");
 (async function init() {
   try { classes = await (await fetch("/api/classes")).json(); }
   catch { notice("Cannot reach the server. Is the backend running?"); }
